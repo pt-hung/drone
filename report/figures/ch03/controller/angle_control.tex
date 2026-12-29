@@ -5,13 +5,13 @@
 	vsig/.style={line width=1.3pt, -{Latex[length=2.5mm]}},
 	]
 	\node[block] (tilt) {Sai lệch\\nghiêng};
-	\node[block, right=14mm of tilt] (angle) {$K_{P,\mathrm{góc}}$\\và giới hạn};
+	\node[block, right=14mm of tilt] (angle) {$K_\alpha$\\và giới hạn};
 	\node[block, right=30mm of angle] (rate) {Vòng\\vận tốc góc};
 	\coordinate (command) at ([xshift=-22mm]tilt.west);
-	\draw[vsig] (command) -- node[above] {$\boldsymbol{(\phi_d,\theta_d)}$} (tilt.west);
+	\draw[vsig] (command) -- node[above] {$\symbf{(\phi_d,\theta_d)}$} (tilt.west);
 	\draw[vsig] (tilt.east) -- node[above] {$\mathbf e_{\mathrm{tilt},xy}$} (angle.west);
-	\draw[vsig] (angle.east) -- node[above] {$\boldsymbol\omega_{d,xy}$} (rate.west);
-	\draw[vsig] (rate.east) -- node[above] {$\boldsymbol\tau^*$} ++(11mm,0);
+	\draw[vsig] (angle.east) -- node[above] {$\symbf\omega_{d,xy}$} (rate.west);
+	\draw[vsig] (rate.east) -- node[above] {$\symbf\tau^*$} ++(11mm,0);
 
 	\coordinate (yaw) at ([yshift=11mm]command);
 	\coordinate (yaw-port) at ([yshift=2.2mm]rate.west);
@@ -25,18 +25,18 @@
 	\coordinate (imu-input) at (command |- calibration.center);
 
 	\draw[vsig] ([yshift=3.5mm]imu-input) -- node[above] {$\mathbf a_m$} ([yshift=3.5mm]calibration.west);
-	\draw[vsig] ([yshift=-3.5mm]imu-input) -- node[above] {$\boldsymbol\omega_m$} ([yshift=-3.5mm]calibration.west);
-	\draw[vsig] ([yshift=3.5mm]calibration.east) -- node[above] {$\mathbf a_B$} ([yshift=3.5mm]imu-processing.west);
-	\draw[vsig] ([yshift=-3.5mm]calibration.east) -- node[above] {$\boldsymbol\omega_B$} ([yshift=-3.5mm]imu-processing.west);
+	\draw[vsig] ([yshift=-3.5mm]imu-input) -- node[above] {$\symbf\omega_m$} ([yshift=-3.5mm]calibration.west);
+	\draw[vsig] ([yshift=3.5mm]calibration.east) -- node[above] {$\mathbf a_c$} ([yshift=3.5mm]imu-processing.west);
+	\draw[vsig] ([yshift=-3.5mm]calibration.east) -- node[above] {$\symbf\omega_c$} ([yshift=-3.5mm]imu-processing.west);
 
 	\draw[vsig] ([yshift=3.5mm]imu-processing.east)
 	-- node[above] {$\mathbf a_f$} ([yshift=3.5mm]mahony.west);
 	\draw[vsig] ([yshift=-3.5mm]imu-processing.east)
-	-- node[above] {$\bar{\boldsymbol\omega}_B$} ([yshift=-3.5mm]mahony.west);
+	-- node[above] {$\bar{\symbf\omega}_c$} ([yshift=-3.5mm]mahony.west);
 	\draw[vsig] (imu-processing.south) -- ++(0,-8mm)
-	-| node[pos=.25, above] {$\boldsymbol\omega_f$} (rate.south);
+	-| node[pos=.25, above] {$\symbf\omega_f$} (rate.south);
 
 	\coordinate (attitude-return) at ([yshift=8mm]mahony.north);
 	\draw[vsig] (mahony.north) -- (attitude-return)
-	-- node[above] {$\mathbf q$} (attitude-return -| tilt.south) -- (tilt.south);
+	-- node[above] {$\hat{\mathbf q}$} (attitude-return -| tilt.south) -- (tilt.south);
 \end{tikzpicture}

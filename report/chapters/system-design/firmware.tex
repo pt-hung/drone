@@ -12,10 +12,10 @@ STM32CubeMX được dùng để cấu hình xung nhịp và ngoại vi. Firmwar
 	\label{tab:design-control-schedule}
 	\begin{thesistable}{colspec={X[0.8,l] X[1.6,l]}}
 		Khối & Tần số hoặc điều kiện cập nhật \\
-		IMU BMI160 & Tốc độ dữ liệu đầu ra $800\,\mathrm{Hz}$. \\
+		IMU BMI160 & Tần số danh định $800\,\mathrm{Hz}$, chu kỳ $T_s=1{,}25\,\mathrm{ms}$. \\
 		Bộ lọc bù & $200\,\mathrm{Hz}$. \\
 		Vòng tư thế & $100\,\mathrm{Hz}$. \\
-		Vòng vận tốc góc & 400 Hz. \\
+		Vòng vận tốc góc & Tần số danh định $400\,\mathrm{Hz}$. \\
 	\end{thesistable}
 \end{table}
 
@@ -23,7 +23,7 @@ Bộ lọc bù cập nhật tư thế sau mỗi bốn khoảng mẫu IMU và vò
 
 Vòng vận tốc góc lấy hiệu hai dấu thời gian đọc mẫu để xác định bước tính $\Delta t_k$ theo giây cho nhánh I và bộ lọc nhánh D. Trạng thái vòng vận tốc góc được đặt lại nếu khoảng thời gian đưa vào khối tính toán bằng không hoặc vượt $20\,\mathrm{ms}$.
 
-Firmware đổi tín hiệu điều khiển chuẩn hóa của mỗi rôto trong đoạn $[0,1]$ sang độ rộng xung từ $1000$ đến $2000\,\mu\mathrm{s}$. TIM4 áp dụng đồng thời giá trị mới cho bốn kênh PWM.
+Firmware đổi $u_{f,i}\in[0,1]$ thành độ rộng xung từ $1000$ đến $2000\,\mu\mathrm{s}$. TIM4 cập nhật đồng thời bốn kênh PWM.
 
 \subsection{Gỡ lỗi, thu thập và xuất dữ liệu}
 

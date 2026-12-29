@@ -6,33 +6,33 @@
 
 Bộ điều khiển tạo ra mômen yêu cầu quanh các trục, trong khi mỗi ESC nhận tín hiệu điều khiển riêng. Để nối hai phía, khâu phân bổ lực đẩy (mixer) giải bài toán ngược của ma trận $\mathbf A$. Tổng lực đẩy và các mômen được dùng để tìm bốn lực đẩy thành phần.
 
-Khi $a,\kappa\ne0$, ma trận $\mathbf A$ khả nghịch. Đặt $\mathbf U^*=[T,\tau_x^*,\tau_y^*,\tau_z^*]^{\mathsf T}$, với dấu $*$ chỉ yêu cầu, rồi giải $\mathbf A\mathbf f^*=\mathbf U^*$, thu được
+Khi $a,\kappa\ne0$, ma trận $\mathbf A$ khả nghịch. Đặt $\mathbf U^*=[T^*,\tau_x^*,\tau_y^*,\tau_z^*]^{\mathsf T}$, trong đó $T^*$ là tổng lực đẩy yêu cầu (N), rồi giải $\mathbf A\mathbf f^*=\mathbf U^*$, thu được
 \begin{equation}
 	\begin{aligned}
-		f_1^* & =\frac T4-\frac{\tau_x^*}{4a}+\frac{\tau_y^*}{4a}
+		f_1^* & =\frac{T^*}{4}-\frac{\tau_x^*}{4a}+\frac{\tau_y^*}{4a}
 		+\frac{\tau_z^*}{4\kappa},                                \\
-		f_2^* & =\frac T4-\frac{\tau_x^*}{4a}-\frac{\tau_y^*}{4a}
+		f_2^* & =\frac{T^*}{4}-\frac{\tau_x^*}{4a}-\frac{\tau_y^*}{4a}
 		-\frac{\tau_z^*}{4\kappa},                                \\
-		f_3^* & =\frac T4+\frac{\tau_x^*}{4a}-\frac{\tau_y^*}{4a}
+		f_3^* & =\frac{T^*}{4}+\frac{\tau_x^*}{4a}-\frac{\tau_y^*}{4a}
 		+\frac{\tau_z^*}{4\kappa},                                \\
-		f_4^* & =\frac T4+\frac{\tau_x^*}{4a}+\frac{\tau_y^*}{4a}
+		f_4^* & =\frac{T^*}{4}+\frac{\tau_x^*}{4a}+\frac{\tau_y^*}{4a}
 		-\frac{\tau_z^*}{4\kappa}.
 	\end{aligned}
 	\label{eq:background-inverse-allocation}
 \end{equation}
-Mỗi nghiệm gồm lực đẩy nền $T/4$ và phần chênh lệch để tạo mômen. Cộng bốn nghiệm cho lại $T$, còn thay vào các hàng mômen của $\mathbf A$ cho lại yêu cầu từng trục. Đây là phép kiểm tra tính nhất quán của dấu và hệ số phân bổ.
+Mỗi nghiệm gồm lực đẩy nền $T^*/4$ và phần chênh lệch để tạo mômen. Cộng bốn nghiệm cho lại $T^*$, còn thay vào các hàng mômen của $\mathbf A$ cho lại yêu cầu từng trục. Đây là phép kiểm tra tính nhất quán của dấu và hệ số phân bổ.
 
 \subsection{Giới hạn lực đẩy và chống bão hòa tích phân}
 
-Gọi $[f_{\min},f_{\max}]$ là miền lực đẩy khả dụng của mỗi rôto, tính bằng N. Nếu một lực đẩy yêu cầu vượt miền này, việc giới hạn nó sẽ đồng thời thay đổi tổng lực đẩy và các mômen mà rôto đó tham gia. Với $\mathbf f_a$ là vectơ lực đẩy sau giới hạn, $\mathbf U_a=\mathbf A\mathbf f_a$ cho biết tổng lực đẩy và mômen khả dụng theo mô hình.
+Gọi $[f_{\min},f_{\max}]$ là miền lực đẩy khả dụng của mỗi rôto (N). Giới hạn từng lực đẩy có thể làm thay đổi cả tổng lực đẩy và mômen. Với vectơ lực đẩy sau giới hạn $\mathbf f_a$, ta có $\mathbf U_a=\mathbf A\mathbf f_a=[T_a,\tau_{x,a},\tau_{y,a},\tau_{z,a}]^{\mathsf T}$. Các giá trị này là kết quả phân bổ theo mô hình.
 
-Có thể xác định dự trữ mômen từ chính các bất đẳng thức giới hạn lực đẩy. Xét riêng roll với $\tau_y^*=\tau_z^*=0$, giữ $T$ cố định. Hai mức lực đẩy là $T/4-\tau_x^*/(4a)$ và $T/4+\tau_x^*/(4a)$. Yêu cầu cả hai mức nằm trong $[f_{\min},f_{\max}]$ dẫn đến
+Có thể xác định dự trữ mômen từ chính các bất đẳng thức giới hạn lực đẩy. Xét riêng roll với $\tau_y^*=\tau_z^*=0$, giữ $T^*$ cố định. Hai mức lực đẩy là $T^*/4-\tau_x^*/(4a)$ và $T^*/4+\tau_x^*/(4a)$. Yêu cầu cả hai mức nằm trong $[f_{\min},f_{\max}]$ dẫn đến
 \begin{equation}
-	|\tau_x^*|\leq a\min\{T-4f_{\min},\,4f_{\max}-T\},
-	\quad 4f_{\min}\leq T\leq4f_{\max}.
+	|\tau_x^*|\leq a\min\{T^*-4f_{\min},\,4f_{\max}-T^*\},
+	\quad 4f_{\min}\leq T^*\leq4f_{\max}.
 	\label{eq:background-roll-authority}
 \end{equation}
-Khi $T=4f_{\min}$ hoặc $T=4f_{\max}$, mọi rôto đều ở cùng một biên nên dự trữ mômen roll bằng không nếu giữ các yêu cầu còn lại. Trong miền giữa, dự trữ tăng rồi giảm theo $T$, đạt giá trị lớn nhất khi khoảng tăng và giảm lực đẩy bằng nhau. Vì vậy, cùng một sai lệch góc có thể được xử lý khác nhau ở các mức lực đẩy nền.
+Khi $T^*=4f_{\min}$ hoặc $T^*=4f_{\max}$, mọi rôto đều ở cùng một biên nên dự trữ mômen roll bằng không nếu giữ các yêu cầu còn lại. Trong miền giữa, dự trữ tăng rồi giảm theo $T^*$, đạt giá trị lớn nhất khi khoảng tăng và giảm lực đẩy bằng nhau. Vì vậy, cùng một sai lệch góc có thể được xử lý khác nhau ở các mức lực đẩy nền.
 
 Khi các yêu cầu không thể đồng thời thực hiện, có thể phân bổ theo thứ tự ưu tiên. Một hướng đã được nghiên cứu là ưu tiên mômen roll và pitch, sau đó đến tổng lực đẩy và yaw bằng bài toán bình phương tối thiểu có trọng số~\cite{smeur2017prioritized}. Đối với mô hình ở đây, ý nghĩa của ưu tiên là chấp nhận sai lệch ở một yêu cầu để dành lực đẩy cho yêu cầu khác. Cách xử lý bão hòa vì thế ảnh hưởng trực tiếp đến khả năng giữ tư thế.
 

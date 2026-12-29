@@ -32,13 +32,15 @@ Bo mạch phát triển STM32F103VET6 DevKit được sử dụng làm bộ xử
 Ngoài bộ nhớ flash tích hợp trong vi điều khiển, DevKit có chip flash W25Q128FV dung lượng 16 MiB, giao tiếp qua SPI2, cùng khe cắm thẻ microSD. Bộ nhớ flash trong vi điều khiển chứa firmware, chip flash ngoài và thẻ microSD có thể hỗ trợ lưu trữ dữ liệu.
 
 \clearpage
+\begingroup
+\setlength{\intextsep}{7pt}
 \subsection{Cảm biến quán tính BMI160}
 
 BMI160 là cảm biến quán tính sáu trục, tích hợp gia tốc kế ba trục và con quay hồi chuyển ba trục. Cảm biến cung cấp dữ liệu gia tốc và vận tốc góc để xác định trạng thái chuyển động của quadrotor.
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[height=4.2cm]{figures/ch03/control-hardware/bmi160.png}
+	\includegraphics[height=3.1cm]{figures/ch03/control-hardware/bmi160.png}
 	\caption{Module cảm biến quán tính BMI160.}
 	\label{fig:control-bmi160}
 \end{figure}
@@ -49,7 +51,7 @@ Module BMI160 trong \fref{fig:control-bmi160} đưa các chân nguồn và tín 
 	\centering
 	\caption{Thông số chính của IC cảm biến BMI160~\cite{boschBmi160Datasheet}.}
 	\label{tab:control-imu-specifications}
-	\begin{thesistable}{}
+	\begin{thesistable}{rowsep=1.8pt}
 		Thông số & Giá trị \\
 		Đại lượng đo & Gia tốc ba trục và vận tốc góc ba trục \\
 		Dữ liệu đầu ra & 16 bit cho mỗi trục đo \\
@@ -61,17 +63,18 @@ Module BMI160 trong \fref{fig:control-bmi160} đưa các chân nguồn và tín 
 	\end{thesistable}
 \end{table}
 
-\clearpage
 \subsection{Tay điều khiển Jumper T20 V2}
 
-Tay điều khiển Jumper T20 V2 chuyển vị trí của hai cần điều khiển và các công tắc chức năng thành tín hiệu vô tuyến. Trong đề tài, thiết bị được ghép với bộ thu ELRS 2,4 GHz để truyền tín hiệu điều khiển đến quadrotor. Tay điều khiển sử dụng bộ pin riêng, độc lập với pin cấp nguồn cho hệ thống bay.
-
-\begin{figure}[H]
+\noindent\begin{minipage}[c]{0.6\linewidth}
+	Tay điều khiển Jumper T20 V2 chuyển vị trí của hai cần điều khiển và các công tắc chức năng thành tín hiệu vô tuyến. Trong đề tài, thiết bị được ghép với bộ thu ELRS 2,4 GHz để truyền tín hiệu điều khiển đến quadrotor. Tay điều khiển sử dụng bộ pin riêng, độc lập với pin cấp nguồn cho hệ thống bay.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.36\linewidth}
+	\captionsetup{type=figure}
 	\centering
-	\includegraphics[height=4.8cm]{figures/ch03/control-hardware/jumper-t20-v2.png}
+	\includegraphics[height=3.9cm]{figures/ch03/control-hardware/jumper-t20-v2.png}
 	\caption{Tay điều khiển Jumper T20 V2.}
 	\label{fig:control-jumper-t20}
-\end{figure}
+\end{minipage}\par
 
 \begin{table}[H]
 	\centering
@@ -87,14 +90,13 @@ Tay điều khiển Jumper T20 V2 chuyển vị trí của hai cần điều khi
 	\end{thesistable}
 \end{table}
 
-\clearpage
 \subsection{Bộ thu ExpressLRS 2,4 GHz}
 
 Bộ thu nhận tín hiệu vô tuyến từ tay điều khiển Jumper T20 V2 và chuyển dữ liệu kênh đến STM32. Phương án sử dụng bộ thu ELRS ở băng tần 2,4 GHz, dạng Nano để bố trí trong vùng trung tâm khung. Bộ thu dùng giao tiếp nối tiếp bất đồng bộ (UART), trao đổi dữ liệu với bộ điều khiển theo giao thức Crossfire (CRSF)~\cite{expresslrsReceiverWiring}.
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[height=4.2cm]{figures/ch03/control-hardware/elrs-24ghz-receiver.png}
+	\includegraphics[height=4.8cm]{figures/ch03/control-hardware/elrs-24ghz-receiver.png}
 	\caption{Bộ thu ELRS 2,4 GHz dạng Nano.}
 	\label{fig:control-elrs-receiver}
 \end{figure}
@@ -112,3 +114,4 @@ Bộ thu nhận tín hiệu vô tuyến từ tay điều khiển Jumper T20 V2 v
 		Các chân kết nối thể hiện trên module & TX (phát), RX (nhận), VCC (cấp nguồn) và GND (mass) \\
 	\end{thesistable}
 \end{table}
+\endgroup
