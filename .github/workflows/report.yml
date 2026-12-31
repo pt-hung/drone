@@ -30,15 +30,15 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install LaTeX dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install --no-install-recommends -y latexmk texlive-xetex \
-            texlive-latex-extra texlive-pictures texlive-fonts-recommended texlive-publishers \
-            fonts-texgyre fonts-texgyre-math
-
       - name: Build PDF
-        run: make report
+        uses: xu-cheng/texlive-action@v3
+        with:
+          texlive_version: 2026
+          os: debian
+          run: |
+            apt-get update
+            apt-get install --no-install-recommends -y make fonts-texgyre fonts-texgyre-math
+            make report
 
       - uses: actions/upload-artifact@v7
         with:
