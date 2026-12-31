@@ -41,7 +41,7 @@ Mô hình lắp ráp F450 trong Autodesk Inventor cung cấp các giá trị ư�
 		Thông số & Giá trị danh định \\
 		Khối lượng toàn bộ & $1{,}005\,\mathrm{kg}$ \\
 		Vị trí trọng tâm & Xấp xỉ tại tâm khung \\
-		Mômen quán tính tại trọng tâm & $I_{xx}\approx 0{,}008893\,\mathrm{kg\,m^2}$, $I_{yy}\approx 0{,}009404\,\mathrm{kg\,m^2}$, $I_{zz}\approx 0{,}017328\,\mathrm{kg\,m^2}$ \\
+		Mômen quán tính tại trọng tâm & $J_x\approx 0{,}008893\,\mathrm{kg{\cdot}m^2}$, $J_y\approx 0{,}009404\,\mathrm{kg{\cdot}m^2}$, $J_z\approx 0{,}017328\,\mathrm{kg{\cdot}m^2}$ \\
 		Vị trí đặt lực của bốn rôto & $(x,y,z)=(\pm 0{,}1589,\ \pm 0{,}1589,\ 0)\,\mathrm{m}$ \\
 		Giới hạn lực đẩy mỗi động cơ & $6\,\mathrm{N}$ \\
 	\end{thesistable}
@@ -49,7 +49,7 @@ Mô hình lắp ráp F450 trong Autodesk Inventor cung cấp các giá trị ư�
 
 Giới hạn $6\,\mathrm{N}$ mỗi rôto là giá trị danh định đặt cho mô phỏng. Với khối lượng $1{,}005\,\mathrm{kg}$ và gia tốc trọng trường $9{,}81\,\mathrm{m/s^2}$, tỷ số giữa tổng lực đẩy cực đại và trọng lượng của mô hình xấp xỉ $2{,}43$.
 
-Các tọa độ trong Bảng~\ref{tab:mujoco-model-parameters} dùng hệ trục thân Trước--Trái--Lên (FLU), với gốc tại tâm khung. Khi xấp xỉ các trục quán tính chính trùng với các trục CAD, phép đổi $(X,Y,Z)$ sang $(X,-Z,Y)$ cho thứ tự $(I_{xx},I_{yy},I_{zz})\approx(I_1,I_3,I_2)$. Trọng tâm và quán tính của mẫu chế tạo chưa được kiểm chứng bằng phép đo thực nghiệm.
+Các tọa độ trong Bảng~\ref{tab:mujoco-model-parameters} dùng hệ trục thân Trước--Trái--Lên (FLU), với gốc tại tâm khung. Khi đổi vectơ từ FLU sang FRD, giữ nguyên thành phần $x$ và đổi dấu hai thành phần $y,z$. Giả sử các trục quán tính chính trùng với các trục CAD, phép đổi $(X,Y,Z)$ sang $(X,-Z,Y)$ cho các mômen quán tính $(J_x,J_y,J_z)\approx(I_1,I_3,I_2)$. Trọng tâm và quán tính của mẫu chế tạo chưa được kiểm chứng bằng phép đo thực nghiệm.
 
 Trong MuJoCo, các điểm đặt lực lấy theo tâm các lỗ gá động cơ trên khung. Mômen phản lực quanh trục yaw được giả định tỷ lệ với lực đẩy, với dấu theo chiều quay của từng rôto. Mô hình bỏ qua lực cản khí động, hiệu ứng mặt đất và độ trễ động cơ.
 

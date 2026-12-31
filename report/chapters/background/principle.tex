@@ -39,7 +39,7 @@ Gọi $f_i$ là độ lớn lực đẩy của rôto thứ $i$. Trong miền là
 	\qquad i=1,2,3,4.
 	\label{eq:background-rotor-force}
 \end{equation}
-Tốc độ góc $\Omega_i$ tính bằng rad/s, lực đẩy $f_i$ bằng N và mômen cản $Q_i$ bằng N$\cdot$m. Hệ số $c_T$ có đơn vị $\mathrm{N\,s^2/rad^2}$, còn $c_Q$ có đơn vị $\mathrm{N\,m\,s^2/rad^2}$. Để lập mô hình đối xứng, coi bốn cụm động lực có cùng $c_T$, $c_Q$ và giữ các hệ số này không đổi trong miền đang xét. Sai khác giữa các cụm sẽ xuất hiện dưới dạng sai lệch lực đẩy và mômen khi hệ thống vận hành.
+Tốc độ góc $\Omega_i$ tính bằng rad/s, lực đẩy $f_i$ bằng N và mômen cản $Q_i$ bằng $\mathrm{N{\cdot}m}$. Hệ số $c_T$ có đơn vị $\mathrm{N{\cdot}s^2/rad^2}$, còn $c_Q$ có đơn vị $\mathrm{N{\cdot}m{\cdot}s^2/rad^2}$. Để lập mô hình đối xứng, coi bốn cụm động lực có cùng $c_T$, $c_Q$ và giữ các hệ số này không đổi trong miền đang xét. Sai khác giữa các cụm sẽ xuất hiện dưới dạng sai lệch lực đẩy và mômen khi hệ thống vận hành.
 
 Cộng lực đẩy của bốn rôto thu được
 \begin{equation}
@@ -62,6 +62,6 @@ Cộng lực đẩy của bốn rôto thu được
 		\label{eq:background-allocation-matrix}
 	\end{equation}
 \end{samepage}
-Các đại lượng $f_i$, $T$ tính bằng N, còn $a$ và $\kappa$ tính bằng m, nên ba hàng mômen cho kết quả bằng N$\cdot$m. Hàng thứ nhất của $\mathbf A$ biểu diễn tổng lực đẩy. Hai hàng tiếp theo được suy ra từ vị trí đặt lực, hàng cuối được xác định theo chiều quay rôto. Tổng các hệ số ở mỗi hàng mômen bằng không, phù hợp với trường hợp bốn lực đẩy bằng nhau và thân không chịu mômen điều khiển.
+Các đại lượng $f_i$, $T$ tính bằng N, còn $a$ và $\kappa$ tính bằng m, nên ba hàng mômen cho kết quả bằng $\mathrm{N{\cdot}m}$. Hàng thứ nhất của $\mathbf A$ biểu diễn tổng lực đẩy. Hai hàng tiếp theo được suy ra từ vị trí đặt lực, hàng cuối được xác định theo chiều quay rôto. Tổng các hệ số ở mỗi hàng mômen bằng không, phù hợp với trường hợp bốn lực đẩy bằng nhau và thân không chịu mômen điều khiển.
 
 Ma trận $\mathbf A$ mô tả phần hình học của bài toán. Bước tiếp theo là xác định các mômen $\tau_x$, $\tau_y$, $\tau_z$ làm thay đổi vận tốc quay và tư thế như thế nào.

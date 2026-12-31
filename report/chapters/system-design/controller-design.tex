@@ -11,7 +11,7 @@
 	\label{fig:design-control-rate}
 \end{figure}
 
-Trong \fref{fig:design-control-rate}, sơ đồ biểu diễn một trong ba vòng PID cho roll, pitch và yaw quanh các trục $x_B$, $y_B$ và $z_B$. Sai lệch của mỗi vòng là $e=\omega_d-\omega_f$, với $\omega_d$ và $\omega_f$ lần lượt là vận tốc góc đặt và vận tốc góc đo đã xử lý, tính bằng $\mathrm{rad/s}$.
+\fref{fig:design-control-rate} biểu diễn một vòng PID trên trục $j\in\{x,y,z\}$. Các ký hiệu trong sơ đồ và công thức dưới đây lược bỏ chỉ số trục $j$. Sai lệch $e=\omega_d-\omega_f$ là hiệu giữa vận tốc góc đặt và vận tốc góc sau lọc (rad/s).
 
 Trong mô hình thiết kế, bộ phân bổ Quad X nhận tổng lực đẩy yêu cầu $T^*$ (N) và ba mômen yêu cầu để tính lực đẩy cho từng rôto.
 
@@ -22,7 +22,7 @@ Trong \fref{fig:design-control-rate}, luật PID cộng hai thành phần P, I t
 	\tau_k^*=\operatorname{sat}_{[-\tau_{\max},\tau_{\max}]}
 	\bigl(K_{P}e_k+I_k-K_{D}d_{f,k}\bigr).
 \]
-Giới hạn $\tau_{\max}$ và thành phần tích phân $I_k$ có đơn vị $\mathrm{N\,m}$.
+Giới hạn $\tau_{\max}$ và thành phần tích phân $I_k$ có đơn vị $\mathrm{N{\cdot}m}$.
 
 \subsubsection{Lọc nhánh D}
 
@@ -58,7 +58,7 @@ Với bốn rôto có cùng miền lực đẩy $[f_{\min},f_{\max}]$, trước 
 
 \subsection{Vòng tư thế}
 
-Chế độ góc sử dụng vòng vận tốc góc với bộ PID và bộ phân bổ Quad X trong \fref{fig:design-control-rate}. Vòng vận tốc góc tạo mômen yêu cầu $\boldsymbol\tau^*$ cho bộ phân bổ. Vòng tư thế xác định vận tốc góc đặt cho roll và pitch, ký hiệu $\boldsymbol\omega_{d,xy}$. Vận tốc góc đặt cho yaw $\omega_{d,z}$ và tổng lực đẩy yêu cầu $T^*$ vẫn do người điều khiển xác định.
+Chế độ góc sử dụng vòng vận tốc góc với bộ PID và bộ phân bổ Quad X trong \fref{fig:design-control-rate}. Vòng vận tốc góc tạo mômen yêu cầu $\symbf\tau^*$ cho bộ phân bổ. Vòng tư thế xác định vận tốc góc đặt cho roll và pitch, ký hiệu $\symbf\omega_{d,xy}$. Vận tốc góc đặt cho yaw $\omega_{d,z}$ và tổng lực đẩy yêu cầu $T^*$ vẫn do người điều khiển xác định.
 
 \begin{figure}[H]
 	\centering
@@ -67,11 +67,11 @@ Chế độ góc sử dụng vòng vận tốc góc với bộ PID và bộ phâ
 	\label{fig:design-control-angle}
 \end{figure}
 
-Tín hiệu từ tay điều khiển xác định góc đặt roll $\phi_d$ và pitch $\theta_d$, tính bằng radian. Bộ lọc bù ở Mục~\ref{subsec:background-mahony} ước lượng phép quay $R$ từ hệ thân sang hệ NED. Như trong \fref{fig:design-control-angle}, bộ lọc bù dùng vận tốc góc trung bình $\bar{\boldsymbol\omega}_B$ ($\mathrm{rad/s}$) tính từ các mẫu trước lọc thông thấp và dùng gia tốc đã lọc $\mathbf a_f$ để hiệu chỉnh khi mẫu phù hợp, theo Mục~\ref{sec:design-flow}. Vòng vận tốc góc dùng vận tốc góc sau lọc thông thấp $\boldsymbol\omega_f$.
+Tay điều khiển xác định góc đặt $\phi_d,\theta_d$ (rad). Trong \fref{fig:design-control-angle}, các mẫu sau hiệu chuẩn là $\mathbf a_c$ và $\symbf\omega_c$. Bộ lọc bù ở Mục~\ref{subsec:background-mahony} dùng gia tốc đã lọc $\mathbf a_f$ và vận tốc góc trung bình $\bar{\symbf\omega}_c$ tính từ các mẫu trước lọc thông thấp theo Mục~\ref{sec:design-flow}. Vòng vận tốc góc dùng tín hiệu đã lọc $\symbf\omega_f$. Quaternion ước lượng $\hat{\mathbf q}$ tương ứng với ma trận quay $\hat R$ từ hệ thân sang hệ NED.
 
-Gọi $\mathbf e_3$ là hướng xuống trong hệ Bắc--Đông--Xuống. Hướng xuống hiện tại $\mathbf d$ và hướng xuống đặt $\mathbf d_d$ trong hệ thân được xác định như sau.
+Gọi $\mathbf e_3$ là hướng xuống trong hệ Bắc--Đông--Xuống. Hướng xuống ước lượng $\mathbf d$ và hướng xuống đặt $\mathbf d_d$ trong hệ thân được xác định như sau.
 \[
-	\mathbf{d}=R^\mathsf{T}\mathbf{e}_3,\qquad
+	\mathbf{d}=\hat{\mathbf v}_a=\hat R^{\mathsf T}\mathbf{e}_3,\qquad
 	\mathbf{d}_d =
 	\begin{bmatrix}
 		-\sin\theta_d          \\
@@ -83,7 +83,7 @@ Cách biểu diễn này loại ảnh hưởng của góc yaw khỏi sai lệch 
 \[
 	\mathbf{e}_{\mathrm{tilt}} =
 	\frac{\mathbf{d}_d \times \mathbf{d}}
-	{\sqrt{(1+\mathbf{d}_d^\mathsf{T}\mathbf{d})/2}}.
+	{\sqrt{(1+\mathbf{d}_d^{\mathsf T}\mathbf{d})/2}}.
 \]
 
-Hai thành phần $\mathbf e_{\mathrm{tilt},xy}$ theo $x_B,y_B$ được nhân với hệ số $K_{P,\mathrm{góc}}$ và giới hạn để xác định vận tốc góc đặt theo roll và pitch theo $\mathrm{rad/s}$. Vòng tư thế bỏ qua phép tính sai lệch khi hai hướng gần đối nhau vì mẫu số tiến về không.
+Gần tư thế nằm ngang, hai thành phần của $\mathbf e_{\mathrm{tilt},xy}$ xấp xỉ các sai lệch góc trong~\eqref{eq:background-angle-p}. Vòng tư thế nhân hai thành phần này với hệ số chung $K_\alpha=K_\phi=K_\theta$ ($\mathrm{s^{-1}}$) rồi giới hạn để thu được $p_d,q_d$ (rad/s). Khi hai hướng gần đối nhau, vòng tư thế bỏ qua phép tính sai lệch vì mẫu số tiến về không.

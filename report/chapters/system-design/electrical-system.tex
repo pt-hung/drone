@@ -9,7 +9,7 @@
 	\label{fig:design-electrical-blocks}
 \end{figure}
 
-Hệ thống điện trong \fref{fig:design-electrical-blocks} gồm khối nguồn, khối điều khiển và khối cơ cấu chấp hành. Pin LiPo 3S cấp nguồn cho bốn ESC, còn STM32 gửi tín hiệu PWM đến từng ESC để điều khiển động cơ. Nhánh BEC của ESC cấp nguồn 5 V cho khối điều khiển. Các khối đều sử dụng chung GND.
+Hệ thống điện trong \fref{fig:design-electrical-blocks} gồm khối nguồn, khối điều khiển và khối cơ cấu chấp hành. Pin LiPo 3S cấp nguồn cho bốn ESC, còn STM32 gửi tín hiệu PWM đến từng ESC để điều khiển động cơ. Nhánh BEC của ESC cấp nguồn 5~V cho khối điều khiển. Các khối đều sử dụng chung GND.
 
 \subsection{Khối nguồn}
 \label{subsec:design-power-block}
@@ -48,7 +48,7 @@ Trong \fref{fig:design-control-block-schematic}, A1 biểu diễn toàn bộ Dev
 	\label{fig:design-actuator-block-schematic}
 \end{figure}
 
-Khối cơ cấu chấp hành gồm bốn tổ hợp ESC--động cơ--cánh quạt. Bốn tín hiệu PWM từ STM32 được đưa tới ESC1, ESC2, ESC3 và ESC4 lần lượt qua PB9, PB8, PB7 và PB6. Mỗi ESC nhận nguồn pin và tín hiệu PWM riêng, tạo ba pha U, V, W để điều khiển động cơ. Chênh lệch lực đẩy giữa bốn cụm tạo mômen hiệu chỉnh tư thế. Đường 5 V từ BEC của ESC2 được nối về khối điều khiển.
+Khối cơ cấu chấp hành gồm bốn tổ hợp ESC--động cơ--cánh quạt. Bốn tín hiệu PWM từ STM32 được đưa tới ESC1, ESC2, ESC3 và ESC4 lần lượt qua PB9, PB8, PB7 và PB6. Mỗi ESC nhận nguồn pin và tín hiệu PWM riêng, tạo ba pha U, V, W để điều khiển động cơ. Chênh lệch lực đẩy giữa bốn cụm tạo mômen hiệu chỉnh tư thế. Đường 5~V từ BEC của ESC2 được nối về khối điều khiển.
 
 \clearpage
 \subsection{Thiết kế mạch in}
@@ -61,14 +61,14 @@ Bản thiết kế mạch in (PCB) của bo đế STM32 DevKit được lập tr
 \captionsetup{skip=4pt}
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.69\linewidth]{figures/ch03/electrical/control-pcb-layout.pdf}
+	\includegraphics[width=0.84\linewidth]{figures/ch03/electrical/control-pcb-layout.pdf}
 	\caption{Bố trí linh kiện và đường mạch trên PCB điều khiển.}
 	\label{fig:design-control-pcb-layout}
 \end{figure}
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.40\linewidth]{figures/ch03/electrical/control-pcb-render.png}
+	\includegraphics[width=0.84\linewidth]{figures/ch03/electrical/control-pcb-render.png}
 	\caption{Mặt trên PCB điều khiển (mô hình 3D KiCad).}
 	\label{fig:design-control-pcb}
 \end{figure}

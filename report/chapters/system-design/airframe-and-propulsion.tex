@@ -2,11 +2,14 @@
 \section{Kết cấu cơ khí, hệ động lực và nguồn cấp}
 \label{sec:design-hardware}
 
+\begingroup
+\setlength{\intextsep}{21pt}
+\SetTblrInner[thesistable]{rowsep=6pt}
 \subsection{Khung quadrotor F450}
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[trim=0 40bp 0 40bp,clip,height=4.0cm]{figures/ch03/propulsion/f450-frame.png}
+	\includegraphics[trim=0 40bp 0 40bp,clip,height=7.5cm]{figures/ch03/propulsion/f450-frame.png}
 	\caption{Bộ khung F450.}
 	\label{fig:hardware-f450-frame}
 \end{figure}
@@ -32,7 +35,7 @@ Bốn động cơ A2212/10T 1400KV được bố trí tại đầu các tay đò
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.43\linewidth]{figures/ch03/propulsion/a2212-1400kv-motor.png}
+	\includegraphics[width=0.52\linewidth]{figures/ch03/propulsion/a2212-1400kv-motor.png}
 	\caption{Động cơ không chổi than A2212/10T 1400KV.}
 	\label{fig:hardware-a2212-motor}
 \end{figure}
@@ -58,7 +61,7 @@ Cánh quạt chuyển mômen quay của động cơ thành lực đẩy. Hệ th
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[trim=220bp 0 220bp 0,clip,height=5.2cm]{figures/ch03/propulsion/propeller-9inch.png}
+	\includegraphics[trim=220bp 0 220bp 0,clip,height=9.0cm]{figures/ch03/propulsion/propeller-9inch.png}
 	\caption{Cặp cánh quạt hai lá 9 inch.}
 	\label{fig:hardware-propeller}
 \end{figure}
@@ -77,6 +80,7 @@ Cánh quạt chuyển mômen quay của động cơ thành lực đẩy. Hệ th
 \end{table}
 
 \clearpage
+\endgroup
 \subsection{Bộ điều tốc ESC 30 A}
 
 Hệ thống sử dụng bốn bộ điều tốc ESC 30 A, mỗi bộ điều khiển một động cơ A2212/10T. ESC nối giữa pin và động cơ, nhận điện một chiều từ pin lithium polymer (LiPo) 3S và chuyển mạch để cấp điện ba pha cho động cơ.
@@ -107,13 +111,16 @@ STM32 gửi tín hiệu PWM riêng đến từng ESC để điều chỉnh tốc
 Bên cạnh nhánh công suất cấp cho động cơ, mạch BEC (Battery Eliminator Circuit) tích hợp trong ESC cung cấp nguồn 5 V cho bo STM32 và bộ thu điều khiển vô tuyến ExpressLRS (ELRS).
 
 \clearpage
+\begingroup
+\setlength{\intextsep}{21pt}
+\SetTblrInner[thesistable]{rowsep=6pt}
 \subsection{Pin LiPo 3S 5200 mAh}
 
 Pin được sử dụng có cấu hình 3S1P, gồm ba cell mắc nối tiếp trong một nhánh. Bộ pin LiPo có điện áp danh định 11,1 V và dung lượng 5200 mAh, cung cấp năng lượng cho bốn ESC cùng nhánh nguồn điện tử.
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[trim=0 60bp 0 65bp,clip,width=0.60\linewidth]{figures/ch03/propulsion/lipo-3s-5200mah.png}
+	\includegraphics[trim=0 60bp 0 65bp,clip,width=\linewidth]{figures/ch03/propulsion/lipo-3s-5200mah.png}
 	\caption{Pin LiPo 3S1P dung lượng 5200 mAh.}
 	\label{fig:hardware-lipo-battery}
 \end{figure}
@@ -134,3 +141,4 @@ Pin được sử dụng có cấu hình 3S1P, gồm ba cell mắc nối tiếp 
 \end{table}
 
 \clearpage
+\endgroup

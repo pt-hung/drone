@@ -15,7 +15,7 @@ Mô hình quay cho thấy mômen tác dụng quyết định gia tốc góc. N�
 	\label{fig:background-cascade-control}
 \end{figure}
 
-Trong Hình~\ref{fig:background-cascade-control}, khâu đo và ước lượng cung cấp góc phản hồi $\hat\phi$, $\hat\theta$ và vận tốc góc phản hồi $\hat p$, $\hat q$. Hai bộ cộng tạo vectơ sai lệch tư thế $\symbf{e}_\alpha=(\phi_d-\hat\phi,\theta_d-\hat\theta)$ và vectơ sai lệch vận tốc góc $\symbf{e}_\nu=(p_d-\hat p,q_d-\hat q)$. Trong mô hình danh định, mômen tác dụng bằng mômen yêu cầu $(\tau_x^*,\tau_y^*)$. Đầu ra $\symbf{y}=(\phi,\theta,p,q)$ gồm góc tư thế và vận tốc góc của hai trục.
+Trong Hình~\ref{fig:background-cascade-control}, khâu đo và ước lượng cung cấp góc phản hồi $\hat\phi$, $\hat\theta$ và vận tốc góc phản hồi $\hat p$, $\hat q$. Hai bộ cộng tạo vectơ sai lệch tư thế $\symbf{e}_\alpha=(\phi_d-\hat\phi,\theta_d-\hat\theta)$ và vectơ sai lệch vận tốc góc $\symbf{e}_\omega=(p_d-\hat p,q_d-\hat q)$. Trong mô hình danh định, mômen tác dụng bằng mômen yêu cầu $(\tau_x^*,\tau_y^*)$. Đầu ra $\symbf{y}=(\phi,\theta,p,q)$ gồm góc tư thế và vận tốc góc của hai trục.
 
 \begin{samepage}
 	Gọi $\phi_d$, $\theta_d$ là các góc đặt và $p_d$, $q_d$ là vận tốc góc đặt. Luật điều khiển P của vòng tư thế có dạng
@@ -35,21 +35,21 @@ Vòng vận tốc góc cần bám đủ nhanh để vận tốc góc thực theo
 
 \subsubsection{Vòng vận tốc góc}
 
-Dùng ký hiệu chung $\nu_x=p$, $\nu_y=q$ cho hai trục. Với vận tốc đặt $\nu_{j,d}$ và phản hồi $\hat\nu_j$, sai lệch là $e_j=\nu_{j,d}-\hat\nu_j$. Chọn thành phần vi phân tác động lên tín hiệu đo đã lọc, ta viết
+Ký hiệu $\omega_x=p$, $\omega_y=q$ và $\omega_z=r$. Trên trục $j$, vận tốc góc đặt là $\omega_{d,j}$ và phản hồi sau lọc là $\omega_{f,j}$. Các cặp giá trị đặt và phản hồi trên ba trục lần lượt là $(p_d,\hat p)$, $(q_d,\hat q)$ và $(r_d,\hat r)$. Đặt $e_j=\omega_{d,j}-\omega_{f,j}$. Luật PID có dạng
 \begin{equation}
-	\tau_j^*(t)=K_{P,j}e_j(t)+I_j(t)-K_{D,j}\dot{\hat\nu}_{j,f}(t),
+	\tau_j^*(t)=K_{P,j}e_j(t)+I_j(t)-K_{D,j}d_{f,j}(t),
 	\qquad I_j(t)=K_{I,j}\int_0^t e_j(\xi)\,\mathrm d\xi.
 	\label{eq:background-rate-pid}
 \end{equation}
-Đầu ra $\tau_j^*$ là mômen yêu cầu, $I_j$ là thành phần tích phân và chỉ số $f$ chỉ tín hiệu được lọc. P phản ứng theo sai lệch vận tốc hiện tại. I tích lũy tác động khi sai lệch còn kéo dài. D phản ứng với tốc độ thay đổi của vận tốc góc, qua đó điều chỉnh đáp ứng quá độ của vòng vận tốc góc.
+Đầu ra $\tau_j^*$ là mômen yêu cầu, $I_j$ là thành phần tích phân và $d_{f,j}$ là kết quả lọc thông thấp đạo hàm của $\omega_{f,j}$ ($\mathrm{rad/s^2}$). Nhánh P phản ứng với sai lệch hiện tại, nhánh I tích lũy sai lệch theo thời gian và nhánh D phản ứng với biến thiên của vận tốc góc.
 
 Đặt D trên tín hiệu đo giúp bước nhảy của giá trị đặt không đi trực tiếp qua phép vi phân. Tín hiệu vận tốc vẫn chứa nhiễu, nên nhánh D cần lọc thông thấp theo cách triển khai PID có vi phân thực~\cite{astrom2021feedback}. Mức lọc làm giảm dao động đầu ra điều khiển do nhiễu nhưng tăng độ trễ, nên tác dụng D phải được đánh giá cùng bộ lọc.
 
-Với $\tau_j^*$ tính bằng $\mathrm{N\,m}$ và $\nu_j$ bằng rad/s, các hệ số $K_{P,j}$, $K_{I,j}$, $K_{D,j}$ lần lượt có đơn vị $\mathrm{N\,m\,s/rad}$, $\mathrm{N\,m/rad}$, $\mathrm{N\,m\,s^2/rad}$. Các biểu thức đang dùng đầu ra vật lý. Nếu đầu ra điều khiển được chuẩn hóa trong chương trình, hệ số quy đổi phải được đưa vào quan hệ từ đầu ra điều khiển đến lực đẩy.
+Với đầu ra $\tau_j^*$ tính bằng $\mathrm{N{\cdot}m}$ và sai lệch $e_j$ tính bằng rad/s, các hệ số $K_{P,j}$, $K_{I,j}$, $K_{D,j}$ lần lượt có đơn vị $\mathrm{N{\cdot}m{\cdot}s/rad}$, $\mathrm{N{\cdot}m/rad}$ và $\mathrm{N{\cdot}m{\cdot}s^2/rad}$. Khi đầu ra là lệnh chuẩn hóa $u_{\tau,j}$, các hệ số tương ứng được ký hiệu $K_P^{(u)}$, $K_I^{(u)}$, $K_D^{(u)}$, với đơn vị $\mathrm{s/rad}$, $\mathrm{rad^{-1}}$ và $\mathrm{s^2/rad}$. Việc quy đổi giữa hai bộ hệ số phụ thuộc vào quan hệ giữa lệnh điều khiển và mômen tạo ra.
 
 \subsubsection{Đáp ứng danh định và trình tự chọn hệ số}
 
-Để thấy sự tương tác giữa hai vòng, trước hết chỉ giữ P ở vòng vận tốc góc. Gọi $\alpha$ là góc đang khảo sát, $K_\alpha$ là hệ số P của vòng tư thế và $J_j$ là quán tính trục. Bỏ qua nhiễu, giới hạn đầu ra điều khiển và độ trễ, ta có $\tau_j=K_{P,j}[K_\alpha(\alpha_d-\alpha)-\dot\alpha]$. Thay vào phương trình chuyển động cho
+Để thấy sự tương tác giữa hai vòng, trước hết chỉ giữ P ở vòng vận tốc góc. Với $\alpha=\phi$ hoặc $\theta$, $K_\alpha$ lần lượt là $K_\phi$ hoặc $K_\theta$ và $J_j$ là mômen quán tính tương ứng. Bỏ qua nhiễu, giới hạn đầu ra điều khiển và độ trễ, ta có $\tau_j=K_{P,j}[K_\alpha(\alpha_d-\alpha)-\dot\alpha]$. Thay vào phương trình chuyển động cho
 \begin{equation}
 	J_j\ddot\alpha+K_{P,j}\dot\alpha+K_{P,j}K_\alpha\alpha
 	=K_{P,j}K_\alpha\alpha_d.
@@ -57,6 +57,6 @@ Với $\tau_j^*$ tính bằng $\mathrm{N\,m}$ và $\nu_j$ bằng rad/s, các h�
 \end{equation}
 So sánh với hệ bậc hai chuẩn, tần số riêng là $\omega_n=\sqrt{K_{P,j}K_\alpha/J_j}$, tính bằng rad/s, và hệ số tắt dần là $\zeta=K_{P,j}/(2J_j\omega_n)$. Giữ $K_{P,j}$ cố định rồi tăng $K_\alpha$ sẽ làm tăng tần số riêng và giảm tắt dần. Với $\zeta<1$, đáp ứng bước danh định xuất hiện quá điều chỉnh. Như vậy, tăng hệ số của vòng tư thế làm thay đổi đồng thời tốc độ và mức dao động.
 
-Khi chỉ xét vòng vận tốc góc dùng P, phương trình $J_j\dot\nu_j=K_{P,j}(\nu_{j,d}-\nu_j)$ cho hằng số thời gian $J_j/K_{P,j}$, tính bằng s. Quan hệ này dùng để chọn mức tác động ban đầu theo quán tính từng trục. Sau đó, xét thêm I nếu có sai lệch kéo dài và D theo đáp ứng quá độ cùng nhiễu phản hồi. Khi vòng vận tốc góc đã được xác lập, thay đổi $K_\alpha$ để khảo sát đáp ứng góc. Các giá trị sử dụng cuối cùng được xác định theo điều kiện lấy mẫu, lọc và hệ động lực thực.
+Khi chỉ xét vòng vận tốc góc dùng P, phương trình $J_j\dot\omega_j=K_{P,j}(\omega_{d,j}-\omega_j)$ cho hằng số thời gian $J_j/K_{P,j}$, tính bằng s. Quan hệ này dùng để chọn mức tác động ban đầu theo quán tính từng trục. Sau đó, xét thêm I nếu có sai lệch kéo dài và D theo đáp ứng quá độ cùng nhiễu phản hồi. Khi vòng vận tốc góc đã được xác lập, thay đổi $K_\alpha$ để khảo sát đáp ứng góc. Các giá trị sử dụng cuối cùng được xác định theo điều kiện lấy mẫu, lọc và hệ động lực thực.
 
-Khi vòng vận tốc góc chỉ dùng P, vận tốc đặt chưa chạm giới hạn và $\hat\nu_j\approx\dot{\hat\alpha}$, luật xếp tầng tương đương phản hồi PD trên góc với hệ số tỉ lệ $K_{P,j}K_\alpha$ và hệ số tác động lên vận tốc góc $K_{P,j}$. Cấu trúc xếp tầng cho phép giới hạn vận tốc đặt và khảo sát riêng đáp ứng vòng trong.
+Khi vòng vận tốc góc chỉ dùng P, vận tốc đặt chưa chạm giới hạn và $\omega_{f,j}\approx\dot{\hat\alpha}$, luật xếp tầng tương đương phản hồi PD trên góc với hệ số tỉ lệ $K_{P,j}K_\alpha$ và hệ số tác động lên vận tốc góc $K_{P,j}$. Cấu trúc xếp tầng cho phép giới hạn vận tốc đặt và khảo sát riêng đáp ứng vòng trong.

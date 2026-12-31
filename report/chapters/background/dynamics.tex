@@ -6,7 +6,7 @@ Sau khi xác định mômen từ lực đẩy, xét chuyển động quay của 
 
 \subsection{Hệ tọa độ, giả thiết và trạng thái cân bằng}
 
-Chọn hệ quán tính cục bộ $E$ theo quy ước Bắc--Đông--Xuống (NED), với ba trục $x_N$, $y_E$, $z_D$. Hệ thân $B$ có gốc ở trọng tâm và tuân theo quy ước Trước--Phải--Xuống (FRD). Chiều quay dương được xác định bằng quy tắc bàn tay phải. Để mô tả tư thế, dùng ba góc Euler $\phi$, $\theta$, $\psi$ theo thứ tự quay $Z$--$Y$--$X$, tương ứng yaw, pitch rồi roll.
+Chọn hệ quán tính cục bộ $E$ theo quy ước Bắc--Đông--Xuống (NED), với ba trục $x_N$, $y_E$, $z_D$. Hệ thân $B$ có gốc ở trọng tâm và tuân theo quy ước Trước--Phải--Xuống (FRD). Chiều quay dương được xác định bằng quy tắc bàn tay phải. Các góc roll, pitch và yaw lần lượt là $\phi$, $\theta$ và $\psi$. Trình tự quay $Z$--$Y$--$X$ tương ứng với yaw, pitch rồi roll.
 
 Một vectơ có tọa độ trong hệ thân được chuyển sang hệ quán tính bằng ma trận $R$. Theo thứ tự quay đã chọn, $R$ là tích của ba phép quay cơ bản. Đặt $c_\alpha=\cos\alpha$, $s_\alpha=\sin\alpha$, ta viết được
 \begin{equation}
@@ -27,7 +27,7 @@ Xem thân máy bay là vật rắn có khối lượng $m$ không đổi trong t
 	\symbf{\omega}=\begin{bmatrix}p&q&r\end{bmatrix}^{\mathsf T}.
 	\label{eq:background-inertia-angular-velocity}
 \end{equation}
-Mômen quán tính $J_x$, $J_y$, $J_z$ tính bằng kg$\cdot$m$^2$, còn các thành phần vận tốc góc $p$, $q$, $r$ tính bằng rad/s. Các tham số quán tính phụ thuộc cách phân bố pin, động cơ, bo mạch và khung. Vì vậy, sự đối xứng về hình dạng bên ngoài chưa đủ để coi $J_x=J_y$.
+Mômen quán tính $J_x$, $J_y$, $J_z$ tính bằng $\mathrm{kg{\cdot}m^2}$, còn các thành phần vận tốc góc $p$, $q$, $r$ tính bằng rad/s. Các tham số quán tính phụ thuộc cách phân bố pin, động cơ, bo mạch và khung. Vì vậy, sự đối xứng về hình dạng bên ngoài chưa đủ để coi $J_x=J_y$.
 
 Đối với một trục quay, $J_j=\int r_\perp^2\,\mathrm dm$, với $r_\perp$ là khoảng cách vuông góc từ phần tử khối lượng đến trục. Dịch một khối lượng ra xa trục làm đóng góp quán tính của nó tăng theo bình phương khoảng cách. Nếu tăng chiều dài tay đòn, mômen từ cùng một chênh lệch lực đẩy tăng theo chiều dài, còn đóng góp quán tính của các động cơ tăng theo bình phương chiều dài. Do đó, khả năng tăng tốc quay phải được đánh giá từ cả mômen khả dụng lẫn quán tính.
 

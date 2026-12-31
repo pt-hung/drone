@@ -18,9 +18,9 @@ Các phép thử đánh giá khả năng giữ thăng bằng và bám góc đặ
 
 Trong mô phỏng, sai số bám góc bằng góc từ trạng thái MuJoCo trừ góc đặt, còn sai số ước lượng bằng góc ước lượng trừ góc từ trạng thái MuJoCo. Trong thực nghiệm, do thiếu phép đo tư thế độc lập, chỉ xác định được độ lệch giữa góc ước lượng và góc đặt. Với vòng vận tốc góc, độ lệch dùng để đánh giá là $\omega_f-\omega_d$, trong đó $\omega_f$ là vận tốc góc từ con quay sau lọc và $\omega_d$ là vận tốc góc đặt. Độ lệch này ngược dấu với sai lệch điều khiển $e=\omega_d-\omega_f$. Hai quy ước cho cùng giá trị RMSE.
 
-Gọi $e_k$ là sai số hoặc độ lệch tại mẫu thứ $k$ trên trục đang xét. Với $N$ mẫu hợp lệ, căn sai số bình phương trung bình (RMSE) được tính theo
+Gọi $\varepsilon_k$ là sai số hoặc độ lệch tại mẫu thứ $k$ trên trục đang xét. Với $N$ mẫu hợp lệ, căn bậc hai của trung bình bình phương sai số (RMSE) được tính theo
 \[
-	\mathrm{RMSE}=\sqrt{\frac{1}{N}\sum_{k=1}^{N}e_k^2}.
+	\mathrm{RMSE}=\sqrt{\frac{1}{N}\sum_{k=1}^{N}\varepsilon_k^2}.
 \]
 Đơn vị của RMSE là độ đối với góc và rad/s đối với vận tốc góc.
 
@@ -62,7 +62,7 @@ Với tần số cắt $80$~Hz, trung bình sau lọc trên ba trục $x$, $y$, 
 
 Ở tần số lấy mẫu $800$~Hz, $t_{90}$ là thời gian từ lúc đặt bước đơn vị đến mẫu đầu ra đầu tiên đạt ít nhất $90\%$ giá trị xác lập (\fref{fig:imu-lpf-step}).
 
-\responseplot{imu}{imu-lpf-step}{Đáp ứng bước của bộ lọc con quay (trên) và gia tốc kế (dưới). Đường ngang màu xám đánh dấu mức $90\%$ biên độ bước.}
+\responseplot{imu}{imu-lpf-step}{Đáp ứng bước chuẩn hóa $y_\omega$ của bộ lọc con quay và $y_a$ của bộ lọc gia tốc kế. Đường màu xám chỉ mức $90\%$.}
 
 \begin{table}[H]
 	\centering
@@ -109,13 +109,13 @@ Trong hai lượt phát lại, $k_P=0{,}25\,\mathrm{s}^{-1}$ cho RMSE nhỏ nh�
 
 So sánh hai mô hình F450 cho phép đánh giá ảnh hưởng kết hợp của độ lệch trọng tâm và chênh lệch lực đẩy giữa các động cơ. So với mô hình lý tưởng, mô hình không lý tưởng có trọng tâm dịch $10$~mm về trước và $7$~mm sang trái. So với giá trị danh định, giới hạn lực đẩy của M1 đến M4 lần lượt thay đổi $-5\%$, $-2\%$, $+5\%$ và $+2\%$.
 
-Cả bốn lượt thử dùng trực tiếp tín hiệu IMU từ MuJoCo, không cộng nhiễu đo từ BMI160. Cả hai mô hình giữ nguyên bộ lọc thông thấp và bộ lọc bù với $k_P=0{,}25\,\mathrm{s}^{-1}$. Vòng tư thế dùng $K_{P,\mathrm{góc}}=5{,}50\,\mathrm{s}^{-1}$ và giới hạn vận tốc góc đặt ở $\pm1{,}50$~rad/s. Bộ hệ số PID cho vòng vận tốc góc roll, pitch và yaw trên cả hai mô hình là $K_P=0{,}150$~s/rad, $K_I=0{,}485$~rad$^{-1}$ và $K_D=0{,}00250$~s$^2$/rad.
+Cả bốn lượt thử dùng trực tiếp tín hiệu IMU từ MuJoCo, không cộng nhiễu đo từ BMI160. Cả hai mô hình giữ nguyên bộ lọc thông thấp và bộ lọc bù với $k_P=0{,}25\,\mathrm{s}^{-1}$. Vòng tư thế dùng $K_\alpha=5{,}50\,\mathrm{s}^{-1}$ và giới hạn vận tốc góc đặt ở $\pm1{,}50$~rad/s. Với đầu ra chuẩn hóa $u_{\tau,j}$, vòng vận tốc góc dùng chung ba hệ số trên cả ba trục là $K_P^{(u)}=0{,}150$~s/rad, $K_I^{(u)}=0{,}485$~rad$^{-1}$ và $K_D^{(u)}=0{,}00250$~s$^2$/rad.
 
 Mỗi lượt bắt đầu khi thân nằm ngang, đứng yên ở độ cao $0{,}5$~m. Hai trục roll và pitch được thử riêng. Từ $2{,}5$~s, góc đặt trên trục khảo sát lần lượt chuyển sang $+12^\circ$, $0^\circ$, $-12^\circ$ và $0^\circ$, mỗi lần cách nhau $1$~s. Góc đặt trên trục còn lại và vận tốc yaw đặt đều bằng $0$.
 
-Trong đoạn đánh giá từ $2$~s đến trước $7{,}5$~s, mức ga giữ ở $41{,}4\%$. Mỗi lượt có $550$ mẫu góc ghi ở $100$~Hz. Góc từ trạng thái MuJoCo được quy đổi về hệ trục thân FRD để đối chiếu với góc đặt và góc ước lượng. Các đại lượng $p_{\mathrm{req}}$ và $q_{\mathrm{req}}$ là vận tốc góc do vòng tư thế yêu cầu trước khi giới hạn.
+Trong đoạn đánh giá từ $2$~s đến trước $7{,}5$~s, mức ga giữ ở $41{,}4\%$. Mỗi lượt có $550$ mẫu góc ghi ở $100$~Hz. Góc từ trạng thái MuJoCo được quy đổi về hệ trục thân FRD để đối chiếu với góc đặt và góc ước lượng. Trước khi giới hạn, vận tốc góc do vòng tư thế yêu cầu trên hai trục roll và pitch lần lượt là $p_{\mathrm{req}}$ và $q_{\mathrm{req}}$, cùng tính bằng rad/s.
 
-Mỗi hình trình bày một lượt mô phỏng, gồm đồ thị góc, vận tốc góc, mức ga và tín hiệu điều khiển động cơ. Bốn hình dùng cùng thang đo cho từng nhóm tín hiệu.
+Trên các đồ thị, $u_{\mathrm{ga}}$ là mức ga và $u_{f,i}$ là lệnh điều khiển động cơ $i$. Cả hai đều được chuẩn hóa trong đoạn $[0,1]$. Bốn hình dùng cùng thang đo cho từng nhóm tín hiệu.
 
 \subsection{Đáp ứng của mô hình lý tưởng}
 
@@ -140,7 +140,7 @@ Trong $0{,}5$~s cuối, khi góc đặt đã trở về $0^\circ$, sai số pitc
 
 Khi thử trên bộ gá và khi bay, STM32 trên cụm điều khiển (\fref{fig:design-control-assembly}) ghi góc ước lượng ở khoảng $100$~mẫu/s và tín hiệu của vòng vận tốc góc ở khoảng $20$~mẫu/s.
 
-Trên cả hai bộ gá quay (\fref{fig:evaluation-stand} và \fref{fig:evaluation-gimbal}), góc đặt roll và pitch đều bằng $0^\circ$, còn vận tốc góc yaw đặt bằng $0$~rad/s. Vòng tư thế dùng bộ điều khiển P với $K_{P,\mathrm{góc}}=4{,}00\,\mathrm{s}^{-1}$ để xác định vận tốc góc đặt trên roll và pitch. Vòng vận tốc góc dùng bộ điều khiển P với $K_P=0{,}10$~s/rad trên cả ba trục, với vận tốc góc đặt giới hạn ở $\pm2{,}00$~rad/s trên mỗi trục. Mốc $t=0$ trên mỗi đồ thị tương ứng với đầu đoạn khảo sát của lượt thử.
+Trên cả hai bộ gá quay (\fref{fig:evaluation-stand} và \fref{fig:evaluation-gimbal}), góc đặt roll và pitch đều bằng $0^\circ$, còn vận tốc góc yaw đặt bằng $0$~rad/s. Vòng tư thế dùng bộ điều khiển P với $K_\alpha=4{,}00\,\mathrm{s}^{-1}$ để xác định vận tốc góc đặt trên roll và pitch. Vòng vận tốc góc dùng bộ điều khiển P với $K_P^{(u)}=0{,}10$~s/rad trên cả ba trục, với vận tốc góc đặt giới hạn ở $\pm2{,}00$~rad/s trên mỗi trục. Mốc $t=0$ trên mỗi đồ thị tương ứng với đầu đoạn khảo sát của lượt thử.
 
 \begin{figure}[H]
 	\centering
@@ -188,16 +188,16 @@ Trên cả hai bộ gá quay (\fref{fig:evaluation-stand} và \fref{fig:evaluati
 
 Trong cùng một lượt bay, khả năng giữ tư thế cân bằng được khảo sát trong $3$~s và đáp ứng khi thay đổi góc đặt trong $10$~s. Hai đoạn khảo sát có chung $0{,}9$~s với góc đặt roll và pitch đều bằng $0^\circ$. Trên mỗi đồ thị, $t=0$ là đầu đoạn khảo sát.
 
-Vòng tư thế dùng bộ điều khiển P với $K_{P,\mathrm{góc}}=4{,}14\,\mathrm{s}^{-1}$. Bộ lọc bù có $k_P=0{,}25\,\mathrm{s}^{-1}$ và hệ số tích phân bằng $0$. Giới hạn góc nghiêng đặt là $20^\circ$, còn vận tốc góc đặt trên mỗi trục giới hạn ở $\pm1{,}512$~rad/s.
+Vòng tư thế dùng bộ điều khiển P với $K_\alpha=4{,}14\,\mathrm{s}^{-1}$. Bộ lọc bù có $k_P=0{,}25\,\mathrm{s}^{-1}$ và hệ số tích phân bằng $0$. Giới hạn góc nghiêng đặt là $20^\circ$, còn vận tốc góc đặt trên mỗi trục giới hạn ở $\pm1{,}512$~rad/s.
 
-Vòng vận tốc góc sử dụng các hệ số PID trong Bảng~\ref{tab:flight-rate-gains}. Hằng số thời gian lọc nhánh D trên roll và pitch là $10$~ms. Giới hạn độ lớn thành phần tích phân trên mỗi trục là $0{,}15$.
+Vòng vận tốc góc sử dụng các hệ số PID trong Bảng~\ref{tab:flight-rate-gains}. Hằng số thời gian lọc nhánh D trên roll và pitch là $10$~ms. Trên mỗi trục, giới hạn biên độ thành phần tích phân theo thang chuẩn hóa là $0{,}15$.
 
 \begin{table}[H]
 	\centering
-	\caption{Hệ số điều khiển vòng vận tốc góc trong thực nghiệm bay.}
+	\caption{Hệ số PID vòng vận tốc góc với đầu ra chuẩn hóa $u_{\tau,j}$ khi bay.}
 	\label{tab:flight-rate-gains}
 	\begin{thesistable}{colspec={X[l] X[c] X[c] X[c]}}
-		Trục & $K_P$ (s/rad) & $K_I$ (rad$^{-1}$) & $K_D$ (s$^2$/rad) \\
+		Trục & $K_P^{(u)}$ (s/rad) & $K_I^{(u)}$ (rad$^{-1}$) & $K_D^{(u)}$ (s$^2$/rad) \\
 		Roll & $0{,}093$ & $0{,}485$ & $0{,}00180$ \\
 		Pitch & $0{,}094$ & $0{,}504$ & $0{,}00254$ \\
 		Yaw & $0{,}1164$ & $0{,}973$ & $0$ \\
@@ -223,7 +223,7 @@ Từ khoảng $1{,}9$ đến $5{,}9$~s, góc đặt pitch thay đổi giữa $-1
 	\caption{RMSE của góc ước lượng và vận tốc góc so với giá trị đặt tương ứng.}
 	\label{tab:evaluation-rmse}
 	\begin{thesistable}{colspec={X[1.7,l] X[c] X[c] X[c] X[c] X[c]}}
-		Lượt thử & $\phi$ (°) & $\theta$ (°) & $p$ (rad/s) & $q$ (rad/s) & $r$ (rad/s) \\
+		Lượt thử & $\hat\phi$ (°) & $\hat\theta$ (°) & $\hat p$ (rad/s) & $\hat q$ (rad/s) & $\hat r$ (rad/s) \\
 		Trụ đứng & $8{,}72$ & $9{,}72$ & $0{,}67$ & $0{,}86$ & $0{,}16$ \\
 		Khung vuông & $1{,}28$ & $1{,}75$ & $0{,}71$ & $0{,}65$ & $0{,}22$ \\
 		Giữ cân bằng (PID) & $0{,}50$ & $0{,}47$ & $0{,}59$ & $0{,}64$ & $0{,}39$ \\
