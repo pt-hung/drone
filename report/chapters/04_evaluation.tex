@@ -18,7 +18,7 @@ Các phép thử đánh giá khả năng giữ thăng bằng và bám góc đặ
 
 Trong mô phỏng, sai số bám góc bằng góc từ trạng thái MuJoCo trừ góc đặt, còn sai số ước lượng bằng góc ước lượng trừ góc từ trạng thái MuJoCo. Trong thực nghiệm, do thiếu phép đo tư thế độc lập, chỉ xác định được độ lệch giữa góc ước lượng và góc đặt. Với vòng vận tốc góc, độ lệch dùng để đánh giá là $\omega_f-\omega_d$, trong đó $\omega_f$ là vận tốc góc từ con quay sau lọc và $\omega_d$ là vận tốc góc đặt. Độ lệch này ngược dấu với sai lệch điều khiển $e=\omega_d-\omega_f$. Hai quy ước cho cùng giá trị RMSE.
 
-Gọi $\varepsilon_k$ là sai số hoặc độ lệch tại mẫu thứ $k$ trên trục đang xét. Với $N$ mẫu hợp lệ, căn sai số bình phương trung bình (RMSE) được tính theo
+Gọi $\varepsilon_k$ là sai số hoặc độ lệch tại mẫu thứ $k$ trên trục đang xét. Với $N$ mẫu hợp lệ, căn bậc hai của trung bình bình phương sai số (RMSE) được tính theo
 \[
 	\mathrm{RMSE}=\sqrt{\frac{1}{N}\sum_{k=1}^{N}\varepsilon_k^2}.
 \]

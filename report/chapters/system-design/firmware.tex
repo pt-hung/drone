@@ -10,7 +10,7 @@ STM32CubeMX được dùng để cấu hình xung nhịp và ngoại vi. Firmwar
 	\centering
 	\caption{Tốc độ lấy mẫu và điều kiện cập nhật điều khiển.}
 	\label{tab:design-control-schedule}
-	\begin{thesistable}{colspec={X[0.8,l] X[1.6,l]}}
+	\begin{thesistable}{colspec={X[0.8,l] X[1.6,l]},row{Z}={ht=34.6pt}}
 		Khối & Tần số hoặc điều kiện cập nhật \\
 		IMU BMI160 & Tần số danh định $800\,\mathrm{Hz}$, chu kỳ $T_s=1{,}25\,\mathrm{ms}$. \\
 		Bộ lọc bù & $200\,\mathrm{Hz}$. \\
@@ -18,6 +18,7 @@ STM32CubeMX được dùng để cấu hình xung nhịp và ngoại vi. Firmwar
 		Vòng vận tốc góc & Tần số danh định $400\,\mathrm{Hz}$. \\
 	\end{thesistable}
 \end{table}
+\enlargethispage{-2\baselineskip}
 
 Bộ lọc bù cập nhật tư thế sau mỗi bốn khoảng mẫu IMU và vòng tư thế dùng mỗi hai lần cập nhật ước lượng. Với vòng vận tốc góc, ngưỡng $2\,\mathrm{ms}$ xác định khoảng chờ tối thiểu. Thời điểm chạy còn phụ thuộc vào việc có mẫu IMU mới hay không.
 

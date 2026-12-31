@@ -3,10 +3,10 @@
 \addcontentsline{toc}{chapter}{KẾT LUẬN}
 \label{chap:conclusion}
 
-Đề tài đã xây dựng mô hình động lực học quay quanh trạng thái bay treo và sử dụng mô hình này để khảo sát đáp ứng điều khiển trên MuJoCo. Bộ điều khiển cân bằng được triển khai trên quadrotor sử dụng vi điều khiển STM32, kết hợp bộ lọc bù để ước lượng tư thế và bộ điều khiển xếp tầng P-PID để điều chỉnh hai trục roll và pitch. Kết quả thực nghiệm cho thấy hệ thống duy trì cân bằng và bám được thay đổi góc đặt trong phạm vi thử nghiệm đã thiết lập.
+Đề tài đã xây dựng mô hình động lực học quay quanh trạng thái bay treo và sử dụng mô hình này để khảo sát đáp ứng điều khiển trên MuJoCo. Bộ điều khiển cân bằng được triển khai trên quadrotor sử dụng vi điều khiển STM32, kết hợp bộ lọc bù để ước lượng tư thế và bộ điều khiển xếp tầng P--PID để điều chỉnh hai trục roll và pitch. Kết quả thực nghiệm cho thấy hệ thống duy trì cân bằng và bám được thay đổi góc đặt trong phạm vi thử nghiệm đã thiết lập.
 
 Bên cạnh kết quả đạt được, nghiên cứu còn một số hạn chế. Đánh giá khả năng bám góc hiện dựa trên chính tư thế ước lượng từ bộ điều khiển bay nên chưa xác định được sai số ước lượng thực tế bằng hệ đo tham chiếu độc lập (như hệ thống bắt chuyển động hoặc cảm biến đối chứng hiệu chuẩn).
 
-Về hướng phát triển, cấu trúc điều khiển xếp tầng P-PID có thể so sánh với điều khiển tối ưu tuyến tính theo hàm chi phí bậc hai (LQR) hoặc điều khiển dự báo theo mô hình (MPC).
+Về hướng phát triển, cấu trúc điều khiển xếp tầng P--PID có thể so sánh với điều khiển tối ưu tuyến tính theo hàm chi phí bậc hai (LQR) hoặc điều khiển dự báo theo mô hình (MPC).
 
 Ngoài ra, đề tài có thể mở rộng từ điều khiển cân bằng tư thế sang điều khiển giữ độ cao và giữ vị trí. Cảm biến khí áp hỗ trợ ước lượng độ cao tương đối so với mốc tham chiếu. Khi bay thấp, luồng quang học (\textit{optical flow}) kết hợp với đo khoảng cách đến mặt đất giúp ước lượng vận tốc ngang để giữ vị trí trong không gian kín. Khi bay ngoài trời, tín hiệu định vị vệ tinh cung cấp tham chiếu vị trí cho vòng điều khiển vị trí, đi kèm cơ chế xử lý suy giảm hoặc mất tín hiệu cảm biến.
